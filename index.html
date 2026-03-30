@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yurak yetishmovchiligi xavfini prognozlash</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Yurak Yetishmovchiligi Xavfini Prognozlash</h1>
+    <p>Klinik ko‘rsatkichlar asosida dastlabki xavf baholash tizimi</p>
+    <p class="author">Muallif: <strong>Roxibjonov Adahamjon</strong></p>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>Bemor ma’lumotlari</h2>
+      <form id="riskForm">
+        <label>F.I.Sh.
+          <input type="text" id="fullName" required />
+        </label>
+        <label>Yoshi
+          <input type="number" id="age" min="18" max="100" required />
+        </label>
+        <label>Jinsi
+          <select id="gender" required>
+            <option value="">Tanlang</option>
+            <option value="male">Erkak</option>
+            <option value="female">Ayol</option>
+          </select>
+        </label>
+
+        <h3>Risk ko‘rsatkichlari</h3>
+
+        <label>Sistolik qon bosimi (mmHg)
+          <input type="number" id="systolicBP" min="70" max="250" required />
+        </label>
+        <label>Yurak urish tezligi (bpm)
+          <input type="number" id="heartRate" min="40" max="220" required />
+        </label>
+        <label>Tana massasi indeksi (BMI)
+          <input type="number" id="bmi" min="10" max="60" step="0.1" required />
+        </label>
+        <label>Nafas qisishi darajasi (0-100)
+          <input type="number" id="dyspnea" min="0" max="100" required />
+        </label>
+        <label>Shishlar / oyoq-qo‘l edema (0-100)
+          <input type="number" id="edema" min="0" max="100" required />
+        </label>
+        <label>Jismoniy holsizlik / charchoq (0-100)
+          <input type="number" id="fatigue" min="0" max="100" required />
+        </label>
+        <label>Qandli diabet mavjudligi
+          <select id="diabetes" required>
+            <option value="0">Yo‘q</option>
+            <option value="100">Ha</option>
+          </select>
+        </label>
+        <label>Chekish odati
+          <select id="smoking" required>
+            <option value="0">Yo‘q</option>
+            <option value="100">Ha</option>
+          </select>
+        </label>
+
+        <div class="actions">
+          <button type="button" id="calculateBtn">Hisoblash</button>
+          <button type="submit">Saqlash</button>
+          <button type="reset" class="secondary">Tozalash</button>
+        </div>
+      </form>
+
+      <div class="result-box">
+        <p><strong>Umumiy xavf balli:</strong> <span id="totalResult">0</span></p>
+        <p><strong>Xavf toifasi:</strong> <span id="categoryResult">-</span></p>
+        <p><strong>Tavsif:</strong> <span id="commentResult">-</span></p>
+      </div>
+
+      <div class="notice-box">
+        <strong>Eslatma:</strong>
+        Ushbu ilova dastlabki skrining va ta’limiy maqsadlar uchun mo‘ljallangan. U shifokor tashxisi yoki klinik qarorni almashtirmaydi.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Bemorlar monitoring jadvali</h2>
+        <div class="toolbar-actions">
+          <button id="exportBtn">CSV eksport</button>
+          <button id="clearAllBtn" class="danger">Barchasini o‘chirish</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item">
+          <span>Jami bemorlar</span>
+          <strong id="patientCount">0</strong>
+        </div>
+        <div class="stat-item">
+          <span>O‘rtacha xavf balli</span>
+          <strong id="averageScore">0</strong>
+        </div>
+        <div class="stat-item">
+          <span>Yuqori xavf guruhi</span>
+          <strong id="highRiskCount">0</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>F.I.Sh.</th>
+              <th>Yosh</th>
+              <th>Jins</th>
+              <th>BMI</th>
+              <th>Xavf balli</th>
+              <th>Toifa</th>
+              <th>Sana</th>
+              <th>Amal</th>
+            </tr>
+          </thead>
+          <tbody id="patientTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
